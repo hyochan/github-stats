@@ -1,7 +1,3 @@
-import {getSupabaseClient} from '../../server/supabaseClient';
-import type {Model, PluginRow, UserPluginRow} from '../types/types';
-import type {Database} from '../types/supabase';
-
 export const isEmptyObject = (param: any): boolean =>
   Object.keys(param).length === 0 && param.constructor === Object;
 
@@ -55,45 +51,6 @@ export type PluginUser = {
     | 'Diamond'
     | 'Challenger';
   createdAt: string;
-};
-
-export const getUserPlugins = async ({
-  plugin,
-  take = 20,
-  dateStr = new Date().toISOString(),
-}: {
-  plugin: PluginRow;
-  take?: number;
-  dateStr?: string;
-}): Promise<PluginUser[]> => {
-  const supabase = getSupabaseClient();
-
-  const {data: userPlugins}: {data: UserPluginRow[] | null} = await supabase
-    .from('user_plugins')
-    .select('*')
-    .match({plugin_id: 'dooboo-github'})
-    .order('created_at', {ascending: false})
-    .lt('created_at', dateStr?.toLocaleString())
-    .limit(take || 20);
-
-  const pluginTiers = (plugin.json || []) as {tier: string; score: number}[];
-
-  const users = (userPlugins || [])
-    .filter((user) => user.github_id !== null)
-    .map((user) => {
-      const tierName = getTierName(user.score || 0, pluginTiers);
-
-      return {
-        login: user.login,
-        githubId: user.github_id,
-        score: user.score,
-        avatarUrl: user.avatar_url,
-        tierName,
-        createdAt: user.created_at || '',
-      };
-    });
-
-  return users;
 };
 
 export const getTierSvg = (tier: ScoreType['tierName']): string => {
