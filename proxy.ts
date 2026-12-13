@@ -4,6 +4,7 @@ import Negotiator from 'negotiator';
 import type {NextRequest} from 'next/server';
 import {NextResponse} from 'next/server';
 
+import {getSupabaseClient} from './server/supabaseClient';
 import {upsertUser} from './src/services/userService';
 import type {Database} from './src/types/supabase';
 import {assert} from './src/utils/assert';
@@ -58,7 +59,10 @@ export async function proxy(
   } = await supabase.auth.getUser();
 
   if (user) {
-    upsertUser({supabase, user});
+    // The anon-key client above only reads the auth session. Writes to the
+    // `users` table go through the server-only service role client so they
+    // keep working once Row Level Security is enabled.
+    upsertUser({supabase: getSupabaseClient(), user});
   }
 
   // Check if there is any supported locale in the pathname

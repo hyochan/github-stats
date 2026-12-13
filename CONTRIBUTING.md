@@ -85,7 +85,13 @@ Supabase database url. `NEXT_PUBLIC_` prefix is needed because this is used in b
 <details>
 <summary>NEXT_PUBLIC_SUPABASE_ANON_KEY</summary>
 
-Supabase api key. `NEXT_PUBLIC_` prefix is needed because this is used in both browser and server.
+Supabase anon (public) api key. `NEXT_PUBLIC_` prefix is needed because this is used in the browser. It is only used for Supabase Auth (sign-in and session cookies), not for reading or writing tables.
+</details>
+
+<details>
+<summary>SUPABASE_SERVICE_ROLE_KEY</summary>
+
+Supabase `service_role` key, used by server code (`server/supabaseClient.ts`) to read and write tables and storage. It bypasses Row Level Security, so it must stay server-only: never add a `NEXT_PUBLIC_` prefix and never import `server/supabaseClient.ts` from a `'use client'` module. Set it in Vercel as a server environment variable.
 </details>
 
 <details>

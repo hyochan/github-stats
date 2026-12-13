@@ -4,9 +4,9 @@ import clsx from 'clsx';
 import {Inter} from 'next/font/google';
 
 import {getSupabaseClient} from '../../../server/supabaseClient';
+import {getUserPlugins} from '../../../server/services/userPluginService';
 import type {UserListItem} from '../../../src/fetches/recentList';
 import {getTranslates} from '../../../src/localization';
-import {getUserPlugins} from '../../../src/utils/functions';
 import styles from '../styles.module.css';
 
 import GithubUserList from './GithubUserList';
